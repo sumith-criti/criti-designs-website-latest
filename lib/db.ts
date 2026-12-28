@@ -45,7 +45,7 @@ try {
   }
   console.log('SQLite database initialized successfully.');
 } catch (error) {
-  console.warn('Could not initialize better-sqlite3, falling back to JSON file database.', error);
+  console.log('SQLite unavailable, using JSON file database.');
   useJsonFallback = true;
   if (!fs.existsSync(JSON_DB_FILE)) {
     fs.writeFileSync(JSON_DB_FILE, JSON.stringify([], null, 2), 'utf-8');
